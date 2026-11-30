@@ -6,7 +6,7 @@ This repository is the curated code and environment-metadata package for a cross
 
 Included:
 
-- `Code/`: 147 Python, R, PowerShell and JavaScript analysis scripts, plus four shared configuration modules, organized as Stage00–Stage16 plus human-subtype, matched-background and figure-generation extensions.
+- `Code/`: 151 Python, R, PowerShell and JavaScript analysis scripts, plus four shared configuration modules, organized as Stage00–Stage16 plus human-subtype, matched-background and figure-generation extensions.
 - `Environments/`: stage-specific environment records retained from the analysis. They are not presented as one universal environment.
 - `MethodsCodeMapping.csv`: Methods-to-code, input, output, environment and display-item mapping.
 - `FigureSourceMapping.csv`: figure-panel plotting and analysis provenance.
@@ -48,13 +48,22 @@ $env:CANINE_CIE_PROJECT_ROOT = 'D:\path\to\analysis-root'
 
 The code expects the historical analysis-root layout described by script inputs and `MethodsCodeMapping.csv`; cloning this repository alone does not provide the scientific inputs.
 
+## Figure 1 V3 workflow (v1.1.0)
+
+Version `v1.1.0` adds the final Figure 1 V3 workflow under `Code/FigureGeneration/Figure1V3/`. The public workflow separates two reproducibility levels:
+
+- Level 1 redraws Figure 1 from the archived, frozen species-specific coordinate tables and recovered-cell composition data. It does not recalculate either embedding.
+- Level 2 documents extraction of the frozen canine `X_umap` and the fixed-seed human visualization-only UMAP from the original annotated H5AD inputs. Large H5AD files and figure Source Data are not redistributed in this code repository.
+
+Configure `FIGURE1_SOURCE_DATA_DIR` and optionally `FIGURE1_OUTPUT_DIR` before running the Level 1 plotting script. See [`Code/FigureGeneration/Figure1V3/README.md`](Code/FigureGeneration/Figure1V3/README.md). The canine and human UMAPs are independent embedding spaces, and the donor/participant composition panel is descriptive rather than an inferential abundance test.
+
 ## Reproduction order
 
 Follow [ReproductionGuide.md](ReproductionGuide.md). In summary: obtain the public inputs, select the stage-specific environment, configure the project root, then run Stage01–Stage16 in order. Stage00 is a documented preflight checkpoint, not a packaged executable. Run the human-subtype and matched-background extensions only where the mapping requires them, and generate figures only from authorized frozen source data.
 
 ## Verification scope
 
-The release process performs static, low-cost checks only: Python compilation, R parsing when a compatible R executable is available, PowerShell/JavaScript syntax checks, environment-file parsing, mapping-path checks, secret scanning and Git inclusion checks. It does not rerun the full single-cell workflow, recompute the 25 frozen programs, retrain models or regenerate frozen statistics.
+The release process performs static, low-cost checks only: Python compilation, R parsing when a compatible R executable is available, PowerShell/JavaScript syntax checks, environment-file parsing, mapping-path checks, secret scanning and Git inclusion checks. It does not rerun the full single-cell workflow, recompute the 25 frozen programs, retrain models or regenerate frozen statistics. For v1.1.0, the four new Figure 1 V3 Python scripts are syntax-checked without rerunning UMAP or any biological analysis.
 
 `PASS` values in the mapping and environment records describe the pre-existing project provenance checks named in those files. They do not mean that all 147 scripts were rerun in one environment for this repository release. Missing data, archived environments, GPU requirements and external services remain `NOT VERIFIED` unless explicitly tested.
 

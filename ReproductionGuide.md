@@ -53,6 +53,18 @@ The packaged `Code/Stage00DataAudit/` directory contains documentation only; no 
 16. `MatchedBackgroundCalibration` — use the saved 5,000 K20 draws; do not choose sensitivity exclusions to obtain significance.
 17. `FigureGeneration` — render only from authorized frozen source data. The source data are not in this repository.
 
+## Figure 1 V3 reproduction
+
+The v1.1.0 Figure 1 workflow is documented in `Code/FigureGeneration/Figure1V3/README.md` and has two levels.
+
+For Level 1, set `FIGURE1_SOURCE_DATA_DIR` to an authorized extracted Figure 1 Source Data directory, optionally set `FIGURE1_OUTPUT_DIR`, and run:
+
+```powershell
+python Code/FigureGeneration/Figure1V3/plot_figure1_v3_from_archived_data.py
+```
+
+This level uses frozen coordinates and descriptive cell counts; it does not recalculate either embedding. Level 2 uses `prepare_figure1_source_data.py` to extract the frozen canine `X_umap` and to document/rebuild the fixed-seed human visualization-only UMAP from the original annotated H5AD input. Those large inputs are not redistributed, and Level 2 was not rerun during public-package preparation. `compute_recovered_cell_composition.py` reconstructs donor/participant broad-lineage counts and proportions from the coordinate tables.
+
 ## Expected checkpoints
 
 The following are frozen expectations to compare against authorized outputs; they were not newly recomputed for repository release:
