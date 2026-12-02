@@ -6,7 +6,7 @@ This repository is the curated code and environment-metadata package for a cross
 
 Included:
 
-- `Code/`: 151 Python, R, PowerShell and JavaScript analysis scripts, plus four shared configuration modules, organized as Stage00–Stage16 plus human-subtype, matched-background and figure-generation extensions.
+- `Code/`: 152 Python, R, PowerShell and JavaScript analysis scripts, plus four shared configuration modules, organized as Stage00–Stage16 plus human-subtype, matched-background and figure-generation extensions.
 - `Environments/`: stage-specific environment records retained from the analysis. They are not presented as one universal environment.
 - `MethodsCodeMapping.csv`: Methods-to-code, input, output, environment and display-item mapping.
 - `FigureSourceMapping.csv`: figure-panel plotting and analysis provenance.
@@ -16,7 +16,7 @@ Not included:
 
 - the manuscript, internal audits, review drafts, logs, backups or invalidated runs;
 - raw or complete expression matrices, H5AD/loom objects, pseudobulk result collections, model weights or full analysis outputs;
-- journal Source Data files or frozen figure/table data. Those files remain controlled separately and must be obtained from the journal deposit or the data owners when released.
+- journal Source Data files or frozen figure/table data. The public Source Data v1.1.0 archive is distributed separately at <https://doi.org/10.5281/zenodo.24678871>.
 
 ## Public datasets
 
@@ -57,15 +57,25 @@ Version `v1.1.0` adds the final Figure 1 V3 workflow under `Code/FigureGeneratio
 
 Configure `FIGURE1_SOURCE_DATA_DIR` and optionally `FIGURE1_OUTPUT_DIR` before running the Level 1 plotting script. See [`Code/FigureGeneration/Figure1V3/README.md`](Code/FigureGeneration/Figure1V3/README.md). The canine and human UMAPs are independent embedding spaces, and the donor/participant composition panel is descriptive rather than an inferential abundance test.
 
+## Supplementary Figure 4 workflow (v1.1.1)
+
+Version `v1.1.1` adds a standalone generator for Supplementary Figure 4:
+
+[`Code/FigureGeneration/build_supplementary_figure4_corrected.py`](Code/FigureGeneration/build_supplementary_figure4_corrected.py)
+
+The generator reads the five final tables from Source Data v1.1.0, verifies their SHA-256 digests and scientific structure, and exports editable SVG, vector PDF, PNG and LZW-compressed 300-dpi TIFF. It validates all 38 human Ileum Goblet omission estimates, the unchanged CD103-positive CD4 sensitivity series, the corrected broad-myeloid cohort-selection estimates and the final macrophage BH values before plotting. Historical Phase24 subtype tables are rejected by the hash gate and must not be used for the formal figure.
+
+See [`Code/FigureGeneration/README_SupplementaryFigure4.md`](Code/FigureGeneration/README_SupplementaryFigure4.md) for cross-platform commands. This patch changes plotting reproducibility and provenance documentation only; it does not modify the statistical analyses or final numerical Source Data.
+
 ## Reproduction order
 
 Follow [ReproductionGuide.md](ReproductionGuide.md). In summary: obtain the public inputs, select the stage-specific environment, configure the project root, then run Stage01–Stage16 in order. Stage00 is a documented preflight checkpoint, not a packaged executable. Run the human-subtype and matched-background extensions only where the mapping requires them, and generate figures only from authorized frozen source data.
 
 ## Verification scope
 
-The release process performs static, low-cost checks only: Python compilation, R parsing when a compatible R executable is available, PowerShell/JavaScript syntax checks, environment-file parsing, mapping-path checks, secret scanning and Git inclusion checks. It does not rerun the full single-cell workflow, recompute the 25 frozen programs, retrain models or regenerate frozen statistics. For v1.1.0, the four new Figure 1 V3 Python scripts are syntax-checked without rerunning UMAP or any biological analysis.
+The release process performs static, low-cost checks only: Python compilation, R parsing when a compatible R executable is available, PowerShell/JavaScript syntax checks, environment-file parsing, mapping-path checks, secret scanning and Git inclusion checks. It does not rerun the full single-cell workflow, recompute the 25 frozen programs, retrain models or regenerate frozen statistics. For v1.1.0, the four Figure 1 V3 Python scripts were syntax-checked without rerunning UMAP or any biological analysis. For v1.1.1, Supplementary Figure 4 is independently redrawn from the archived Source Data after strict file-hash and numerical checks; pseudobulk, edgeR, ranking and enrichment are not rerun.
 
-`PASS` values in the mapping and environment records describe the pre-existing project provenance checks named in those files. They do not mean that all 147 scripts were rerun in one environment for this repository release. Missing data, archived environments, GPU requirements and external services remain `NOT VERIFIED` unless explicitly tested.
+`PASS` values in the mapping and environment records describe the pre-existing project provenance checks named in those files. They do not mean that all 152 scripts were rerun in one environment for this repository release. Missing data, archived environments, GPU requirements and external services remain `NOT VERIFIED` unless explicitly tested.
 
 ## Scientific boundaries
 

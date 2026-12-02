@@ -10,3 +10,4 @@ PHASE11_SESSION_INFO,Environments/PHASE11_SESSION_INFO.txt,copied existing proje
 gpu-audit,Environments/gpu-audit.txt,copied existing project record,PASS
 pip-freeze-phase13,Environments/pip-freeze-phase13.txt,copied existing project record,PASS
 requirements-phase13,Environments/requirements-phase13.txt,copied existing project record,PASS
+supplementary_figure4,Code/FigureGeneration/requirements-supplementary-figure4.txt,portable plotting requirements validated against Source Data v1.1.0,PASS

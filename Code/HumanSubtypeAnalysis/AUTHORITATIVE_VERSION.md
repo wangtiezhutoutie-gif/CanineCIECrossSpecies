@@ -6,3 +6,4 @@ Use `phase11_human_edger_gsea_corrected.R` followed by the Phase12 eligibility/r
 
 Authoritative plotting inputs are the files under `SourceData/SupplementaryFigures/SupplementaryFigure3` and `SourceData/SupplementaryFigures/SupplementaryFigure4`.
 
+For Supplementary Figure 4, use `Code/FigureGeneration/build_supplementary_figure4_corrected.py`. The v1.1.1 generator verifies the five final Source Data v1.1.0 file hashes and rejects the historical Phase24 tables that pre-date the full-index correction. The numerical Source Data and statistical results are unchanged from v1.1.0.

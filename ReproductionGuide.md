@@ -18,7 +18,7 @@ Obtain the following from their authoritative repositories:
 | Coeliac-disease context | `GSE277276` |
 | Disease-context sensitivity | `GSE190564` |
 
-Several scripts also require frozen intermediate tables, ortholog mappings, gene sets or figure Source Data that are not redistributed in this code repository. Consult `MethodsCodeMapping.csv` and `FigureSourceMapping.csv`. Inputs using `${CANINE_CIE_PROJECT_ROOT}` are logical locations beneath the configured analysis root, not files bundled here.
+Several scripts also require frozen intermediate tables, ortholog mappings, gene sets or figure Source Data that are not redistributed in this code repository. Consult `MethodsCodeMapping.csv` and `FigureSourceMapping.csv`. The final figure Source Data v1.1.0 archive is available at <https://doi.org/10.5281/zenodo.24678871>. Inputs using `${CANINE_CIE_PROJECT_ROOT}` are logical locations beneath the configured analysis root, not files bundled here.
 
 ## Environment setup
 
@@ -51,7 +51,7 @@ The packaged `Code/Stage00DataAudit/` directory contains documentation only; no 
 14. `Stage16EvidenceMap` — integrate independent evidence axes without treating confidence as statistical significance.
 15. `HumanSubtypeAnalysis` — use the Phase12-corrected human pseudobulk/index chain for affected human epithelial/myeloid subtype results.
 16. `MatchedBackgroundCalibration` — use the saved 5,000 K20 draws; do not choose sensitivity exclusions to obtain significance.
-17. `FigureGeneration` — render only from authorized frozen source data. The source data are not in this repository.
+17. `FigureGeneration` — render only from authorized frozen source data. The source data are distributed separately from this repository.
 
 ## Figure 1 V3 reproduction
 
@@ -65,6 +65,18 @@ python Code/FigureGeneration/Figure1V3/plot_figure1_v3_from_archived_data.py
 
 This level uses frozen coordinates and descriptive cell counts; it does not recalculate either embedding. Level 2 uses `prepare_figure1_source_data.py` to extract the frozen canine `X_umap` and to document/rebuild the fixed-seed human visualization-only UMAP from the original annotated H5AD input. Those large inputs are not redistributed, and Level 2 was not rerun during public-package preparation. `compute_recovered_cell_composition.py` reconstructs donor/participant broad-lineage counts and proportions from the coordinate tables.
 
+## Supplementary Figure 4 reproduction
+
+The v1.1.1 workflow is documented in `Code/FigureGeneration/README_SupplementaryFigure4.md`. After downloading and extracting Source Data v1.1.0, run:
+
+```bash
+python Code/FigureGeneration/build_supplementary_figure4_corrected.py \
+  --source-dir /path/to/extracted/source-data \
+  --output-dir /path/to/figure4-output
+```
+
+The generator verifies all five input-file SHA-256 digests before reading them. It then validates the corrected human Goblet leave-one-participant-out series, unchanged CD103-positive CD4 sensitivity series, corrected broad-myeloid cohort-selection estimates and final macrophage BH values. It exports SVG, PDF, PNG and LZW-compressed 300-dpi TIFF plus a JSON validation record. A missing, modified or historical input stops the workflow. This reproduction redraws the figure from final numerical Source Data; it does not rerun the expression-matrix or statistical analysis.
+
 ## Expected checkpoints
 
 The following are frozen expectations to compare against authorized outputs; they were not newly recomputed for repository release:
@@ -75,6 +87,7 @@ The following are frozen expectations to compare against authorized outputs; the
 - final evidence categories: 10/7/4/3/1 and confidence: 3/10/12;
 - Supplementary Figure 1 K20 saved-draw count: 5,000;
 - human subtype outputs trace to Phase12-corrected scripts and source tables;
+- Supplementary Figure 4 contains 38 positive human Goblet omission estimates, with full-cohort NES 2.29988557168438 and 1.66304272051174;
 - target prioritization traces to run005.
 
 ## Known limitations
